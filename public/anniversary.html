@@ -1,0 +1,367 @@
+<!doctype html>
+<!--
+  ════════════════════════════════════════════════════════════════
+  Happy 2nd Anniversary, Shyamantika — single-file website
+  Everything (HTML + CSS + JS) lives in this one file.
+
+  WHERE TO EDIT:
+   • YOUR PHOTOS  → search for "PASTE YOUR PHOTOS HERE" (6 <img src="...">)
+   • YOUR LETTER  → search for "PASTE YOUR LOVE LETTER HERE"
+   • COLORS       → the :root block in the <style> section
+  ════════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy 2nd Anniversary, Shyamantika 💗</title>
+    <meta
+      name="description"
+      content="Two years together since July 28, 2024 — photos, memories and a love letter."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Great+Vibes&family=Quicksand:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ── COLOR PALETTE (edit these to restyle the whole page) ── */
+      :root {
+        --bg1: #fdf3f6;
+        --bg2: #f3e8fb;
+        --bg3: #fffaf2;
+        --text: #4a2233;
+        --soft: #8a6274;
+        --rose: #c2185b;
+        --blush: #f6c9da;
+        --cream: #fffdf8;
+        --border: #f0d6e0;
+        --shadow: 0 18px 45px -22px rgba(122, 30, 70, 0.45);
+        --shadow-lift: 0 30px 60px -25px rgba(122, 30, 70, 0.55);
+        --display: "Cormorant Garamond", Georgia, serif;
+        --script: "Great Vibes", cursive;
+        --body: "Quicksand", system-ui, sans-serif;
+        --heart-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.6l-1.5-1.4C5.1 15.4 1.8 12.4 1.8 8.7 1.8 5.7 4.1 3.4 7.1 3.4c1.7 0 3.3.8 4.9 2.6 1.6-1.8 3.2-2.6 4.9-2.6 3 0 5.3 2.3 5.3 5.3 0 3.7-3.3 6.7-8.7 11.5L12 21.6z' fill='%23000'/%3E%3C/svg%3E");
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }           /* smooth scrolling */
+      body {
+        margin: 0;
+        color: var(--text);
+        font-family: var(--body);
+        background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3)) fixed;
+        overflow-x: hidden;
+      }
+
+      /* ── Scroll fade-in ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity .9s ease, transform .9s cubic-bezier(.16,1,.3,1);
+      }
+      .reveal.is-visible { opacity: 1; transform: none; }
+
+      /* ── Floating 3D bubble hearts (background) ── */
+      #hearts {
+        position: fixed; inset: 0; z-index: -1;
+        overflow: hidden; pointer-events: none;
+      }
+      .floating-heart {
+        position: absolute; bottom: -12vh;
+        animation: float-up linear infinite;
+        will-change: transform, opacity;
+      }
+      @keyframes float-up {
+        0%   { transform: translateY(0) rotate(var(--r0)); opacity: 0; }
+        10%  { opacity: var(--o); }
+        90%  { opacity: var(--o); }
+        100% { transform: translateY(-115vh) rotate(var(--r1)); opacity: 0; }
+      }
+      .bubble-heart {
+        display: block; width: 100%; height: 100%;
+        background: radial-gradient(circle at 32% 26%, #ffd6e3 0%, #ff8fae 38%, #b3134f 100%);
+        -webkit-mask: var(--heart-mask) center / contain no-repeat;
+        mask: var(--heart-mask) center / contain no-repeat;
+      }
+
+      /* ── Hero ── */
+      section { padding: 0 24px; }
+      .hero {
+        min-height: 100vh; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; text-align: center;
+      }
+      .eyebrow { font-size: 12px; letter-spacing: .45em; text-transform: uppercase; color: var(--soft); }
+      h1 { font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.5rem); margin: 24px 0 0; line-height: 1.05; }
+      h1 .name { display: block; font-family: var(--script); color: var(--rose); font-size: clamp(3rem, 11vw, 6rem); margin-top: 12px; }
+      .date { font-family: var(--display); font-size: clamp(1.1rem, 3vw, 1.6rem); letter-spacing: .18em; color: var(--soft); margin-top: 28px; }
+
+      .surprise { margin-top: 56px; display: inline-flex; flex-direction: column; align-items: center; gap: 16px; text-decoration: none; }
+      .pulse-heart { width: 80px; height: 80px; animation: pulse 1.6s ease-in-out infinite; filter: drop-shadow(0 12px 24px rgba(194,24,91,.4)); transition: transform .3s; }
+      .surprise:hover .pulse-heart { transform: scale(1.12); }
+      @keyframes pulse { 0%,100% { transform: scale(1);} 50% { transform: scale(1.08);} }
+      .surprise span {
+        background: rgba(255,255,255,.7); border: 1px solid var(--border);
+        border-radius: 999px; padding: 10px 24px; font-size: 14px; color: var(--soft);
+        box-shadow: var(--shadow); backdrop-filter: blur(6px);
+      }
+
+      /* ── Gallery ── */
+      h2 { font-family: var(--display); font-size: clamp(2rem, 5vw, 3rem); text-align: center; margin: 0; }
+      .sub { text-align: center; color: var(--soft); font-size: 14px; margin-top: 12px; }
+      .gallery { max-width: 1100px; margin: 0 auto; padding: 96px 0; }
+      .grid { margin-top: 64px; display: grid; gap: 40px; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+      .polaroid {
+        margin: 0 auto; width: 100%; max-width: 280px; background: var(--cream);
+        padding: 12px 12px 20px; box-shadow: var(--shadow);
+        transform: rotate(var(--rot, 0deg));
+        transition: transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s ease;
+      }
+      .polaroid:hover, .polaroid:focus-visible {
+        transform: rotate(0) scale(1.06) translateY(-10px);
+        box-shadow: var(--shadow-lift); outline: none;
+      }
+      .polaroid img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; background: var(--blush); }
+      .polaroid figcaption { font-family: var(--script); font-size: 1.5rem; text-align: center; margin-top: 12px; color: var(--soft); }
+
+      /* ── Letter ── */
+      .letter-wrap { max-width: 680px; margin: 0 auto; text-align: center; padding-bottom: 120px; }
+      .envelope-btn { background: none; border: 0; cursor: pointer; margin-top: 48px; }
+      .envelope { position: relative; width: 190px; height: 128px; margin: 0 auto; transition: transform .5s; }
+      .envelope-btn:hover .envelope { transform: translateY(-8px) rotate(1deg); }
+      .env-body { position: absolute; inset: 0; background: var(--blush); border-radius: 6px; box-shadow: var(--shadow); }
+      .env-flap {
+        position: absolute; top: 0; left: 0; right: 0; height: 80px; background: #eab9cd;
+        clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .5s;
+      }
+      .envelope-btn:hover .env-flap { transform: rotateX(160deg); }
+      .env-seal {
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+        width: 44px; height: 44px; border-radius: 50%; background: var(--rose); color: #fff;
+        font-family: var(--script); font-size: 20px; display: grid; place-items: center; box-shadow: var(--shadow);
+      }
+      .hint { color: var(--soft); font-size: 14px; margin-top: 20px; }
+      .letter {
+        display: none; margin-top: 48px; text-align: left; background: var(--cream);
+        border: 1px solid var(--border); border-radius: 18px; padding: 40px 32px;
+        box-shadow: var(--shadow-lift); animation: pop .4s ease;
+      }
+      .letter.open { display: block; }
+      @keyframes pop { from { opacity: 0; transform: scale(.96);} to { opacity: 1; transform: none;} }
+      .letter p { font-family: var(--display); font-size: 1.1rem; line-height: 1.75; }
+      .greeting, .signature { font-family: var(--script) !important; color: var(--rose); }
+      .greeting { font-size: 1.9rem !important; margin: 0 0 8px; }
+      .signature { font-size: 2.2rem !important; margin: 0; }
+      .footer-note { text-align: center; font-family: var(--script); font-size: 2rem; color: var(--rose); margin-top: 80px; }
+      .audio-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: var(--cream);
+        border: 2px solid var(--rose);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .audio-toggle:hover {
+        transform: scale(1.1);
+        background: var(--blush);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Floating hearts are injected here by JavaScript -->
+    <div id="hearts" aria-hidden="true"></div>
+
+    <!-- Audio Player -->
+    <audio id="bgMusic" loop autoplay>
+      <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Audio Toggle Button -->
+    <button id="audioToggle" class="audio-toggle" aria-label="Toggle music">
+      <span id="audioIcon">🔊</span>
+    </button>
+
+    <!-- ───────────── HERO ───────────── -->
+    <section class="hero">
+      <p class="eyebrow reveal">Two years of us</p>
+      <h1 class="reveal">
+        Happy 2nd Anniversary,
+        <span class="name">Shyamantika!</span>
+      </h1>
+      <p class="date reveal">July 28, 2024 — Forever</p>
+
+      <a class="surprise reveal" href="#gallery">
+        <span class="pulse-heart"><span class="bubble-heart"><i></i></span></span>
+        <span>Click to open your surprise</span>
+      </a>
+    </section>
+
+    <!-- ───────────── PHOTO GALLERY ─────────────
+         PASTE YOUR PHOTOS HERE 👇
+         Replace placeholder1.jpg … placeholder6.jpg with your own files
+         (keep them in the same folder as this index.html) and edit the captions.
+    -->
+    <section id="gallery" class="gallery">
+      <h2 class="reveal">Our little moments</h2>
+      <p class="sub reveal">Scattered pieces of two years — hover over them.</p>
+
+      <div class="grid">
+        <div class="reveal"><figure class="polaroid" style="--rot:-6deg" tabindex="0">
+          <img src="photos/image1.jpeg" alt="Us, together" />
+          <figcaption>for the first time</figcaption>
+        </figure></div>
+
+        <div class="reveal"><figure class="polaroid" style="--rot:4deg" tabindex="0">
+          <img src="photos/image2.jpeg" alt="Your favourite smile" />
+          <figcaption>Us now!</figcaption>
+        </figure></div>
+
+        <div class="reveal"><figure class="polaroid" style="--rot:-3deg" tabindex="0">
+          <img src="photos/placeholder3.jpg" alt="Rainy evening" />
+          <figcaption>Pretty us!</figcaption>
+        </figure></div>
+
+        <div class="reveal"><figure class="polaroid" style="--rot:7deg" tabindex="0">
+          <img src="photos/placeholder4.jpg" alt="Our little trip" />
+          <figcaption>More than us</figcaption>
+        </figure></div>
+
+        <div class="reveal"><figure class="polaroid" style="--rot:-5deg" tabindex="0">
+          <img src="photos/placeholder5.jpg" alt="Just us" />
+          <figcaption>Just us</figcaption>
+        </figure></div>
+
+        <div class="reveal"><figure class="polaroid" style="--rot:3deg" tabindex="0">
+          <img src="photos/placeholder6.jpg" alt="Two years in" />
+          <figcaption>Just Butterflies</figcaption>
+        </figure></div>
+      </div>
+    </section>
+
+    <!-- ───────────── LOVE LETTER ───────────── -->
+    <section class="letter-wrap">
+      <h2 class="reveal">A letter for you</h2>
+
+      <button class="envelope-btn reveal" id="openLetter" aria-expanded="false">
+        <span class="envelope">
+          <span class="env-body"></span>
+          <span class="env-flap"></span>
+          <span class="env-seal">S</span>
+        </span>
+        <span class="hint">Tap the envelope to open</span>
+      </button>
+
+      <!-- PASTE YOUR LOVE LETTER HERE 👇 (edit the paragraphs below) -->
+      <article class="letter" id="letter">
+        <p class="greeting">My dearest Shyamantika,</p>
+        <p>
+          Two years ago, on the 28th of July, something quietly extraordinary happened:
+          you said "U like me !" from then every day is a little more bright
+          and full of joy.
+        </p>
+        <p>
+          I still remember how nervous I was back then. Now, nervousness has turned into
+          the calmest feeling I know — the certainty that whatever the day brings, I get
+          to tell you about it. You are my favourite conversation, my safest place, and
+          the reason I look forward to the boring Tuesdays as much as the big occasions.
+        </p>
+        <p>
+          Thank you for your patience when I'm difficult, your laughter when I'm dull,
+          and your love when I've done nothing to deserve it. Thank you for every
+          late-night call, every shared plate of food, every silly argument that ended
+          with us laughing anyway.
+        </p>
+        <p>
+          Two years is only the beginning. I want all the ones after it — the trips we
+          keep planning, the home we keep imagining, the growing old we keep joking
+          about. I choose you today, and I'll keep choosing you, again and again.
+        </p>
+        <p style="margin-bottom:0">Forever yours,</p>
+        <p class="signature">Your Man ❤️</p>
+      </article>
+
+      <p class="footer-note reveal">Here's to forever ❤</p>
+    </section>
+
+    <script>
+      /* ── 1. Build the floating background hearts ── */
+      const HEART_COUNT = 26; // change this for more / fewer hearts
+      const container = document.getElementById("hearts");
+      for (let i = 0; i < HEART_COUNT; i++) {
+        const size = 14 + Math.random() * 42;
+        const el = document.createElement("div");
+        el.className = "floating-heart";
+        el.style.left = Math.random() * 100 + "%";
+        el.style.width = size + "px";
+        el.style.height = size + "px";
+        el.style.animationDuration = 12 + Math.random() * 18 + "s";
+        el.style.animationDelay = "-" + Math.random() * 20 + "s";
+        el.style.setProperty("--o", (0.25 + Math.random() * 0.5).toFixed(2));
+        el.style.setProperty("--r0", -60 + Math.random() * 40 + "deg");
+        el.style.setProperty("--r1", -20 + Math.random() * 90 + "deg");
+        el.innerHTML = '<span class="bubble-heart"><i></i></span>';
+        container.appendChild(el);
+      }
+
+      /* ── 2. Fade elements in as they scroll into view ── */
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      /* ── 3. Open the love letter ── */
+      const btn = document.getElementById("openLetter");
+      btn.addEventListener("click", () => {
+        document.getElementById("letter").classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        btn.style.display = "none";
+      });
+
+      /* ── 4. Audio toggle functionality ── */
+      const audio = document.getElementById("bgMusic");
+      const audioToggle = document.getElementById("audioToggle");
+      const audioIcon = document.getElementById("audioIcon");
+      let isPlaying = true;
+
+      audioToggle.addEventListener("click", () => {
+        if (isPlaying) {
+          audio.pause();
+          audioIcon.textContent = "🔇";
+        } else {
+          audio.play();
+          audioIcon.textContent = "🔊";
+        }
+        isPlaying = !isPlaying;
+      });
+
+      // Handle autoplay restrictions
+      audio.play().catch(() => {
+        isPlaying = false;
+        audioIcon.textContent = "🔇";
+      });
+    </script>
+  </body>
+</html>
